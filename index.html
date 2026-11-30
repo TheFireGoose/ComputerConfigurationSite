@@ -28,25 +28,46 @@
         let suma = 0;
         let raty = Number($("#raty").val());
         let budzet = $("#budzet").val().trim();
+        let sumaKomplet = 0;
+        let rabat = 0;
+        let ileKomplet = 0; 
 
         $("#zestaw").empty();
         $("#blad").text("");
         $("#ostrzezenie").text("");
 
+        // Pocztek sumy 
         $(".czesc option:selected").each(function(){
             if($(this).val() != ""){
                 suma += Number($(this).attr("data-cena"));
             }
         });
 
+
+        // Suma dodatkow i rabat za komplet
         $(".dodatek:checked").each(function(){
             suma += Number($(this).attr("data-cena"));
+            if($(this).attr("data-komplet") == "tak"){
+                sumaKomplet += Number($(this).attr("data-cena"));
+                ileKomplet++;
+            }
         });
 
+            if(ileKomplet == 3){
+                rabat = sumaKomplet * 0.05;
+                suma -= rabat;
+                $("#rabat").text("Rabat za komplet: " + rabat + " zl");
+            } else {
+                $("#rabat").text("");
+            }
+
+
+        // Wyswietlanie sumy i raty
         $("#suma").text("Suma za wszystkie elementy: " + suma + " zł");
         $("#rata").text("Rata miesieczna: " + (suma / raty).toFixed(2) + " zl");
 
 
+        // Wyswietlanie zestawu
         $(".czesc option:selected").each(function(){
             if($(this).val() != ""){
                 $("#zestaw").append("<li>" + $(this).val() + "</li>");
@@ -56,6 +77,8 @@
         $(".dodatek:checked").each(function(){
             $("#zestaw").append("<li>" + $(this).val() + "</li>");
          }); 
+
+        // Sprawdzenie budzetu
         if(budzet != ""){
             if(isNaN(budzet) || Number(budzet) <= 0){
                 $("#blad").text("Budzet musi byc liczba").css("color", "red");
@@ -65,6 +88,7 @@
         }
 
        }
+       // Funkcja ustawiajaca konfiguracje
        function ustaw(cpu,motherboard,psu,gpu,ram,dysk, dodatki = []){
             $("#cpu").val(cpu)
             $("#motherboard").val(motherboard)
@@ -78,6 +102,9 @@
                 $('.dodatek[value="' + nazwa + '"]').prop("checked", true);
             });
         }
+
+
+        // Wywolanie funkcji przelicz
         $(".czesc, .dodatek, #raty").change(function(){
             przelicz();    
         });
@@ -86,11 +113,15 @@
             przelicz();
         });
         
+
+        // Zmiana obrazu karty graficznej
         $("#gpu").change(function(){
             let obrazek = $("#gpu option:selected").attr("data-img");
             $("#podglad").attr("src", "img/" + obrazek);
         });
 
+
+        // Resetowanie konfiguracji
         $("#reset").click(function(){
             $("select").each(function(){
                 $(this).prop("selectedIndex", 0).change();
@@ -100,6 +131,8 @@
             $("#podglad").attr("src", "");
         });
         
+
+        // Ustawienie gotowych konfiguracji
         $("#biuro").click(function() {
         ustaw(
             "Intel i3 - 450 zl",
@@ -137,8 +170,7 @@
                 ["Monitor - 900 zl", "Klawiatura - 250 zl", "Mysz - 150 zl", "Sluchawki - 200 zl", "Kamera - 180 zl"]
             );
             przelicz()
-        });
-        
+        });         
     });
     </script>
     <button type="button" id="biuro">Biuro</button>
@@ -203,13 +235,13 @@
     </select>
     <br>
     <label for="dodatki">Wybierz dodatki:</label><br>
-        <input type="checkbox" class="dodatek" value="Monitor - 900 zl" data-cena="900">Monitor - 900 zl <br>
-        <input type="checkbox" class="dodatek" value="Klawiatura - 250 zl" data-cena="250">Klawiatura - 250 zl <br>
-        <input type="checkbox" class="dodatek" value="Mysz - 150 zl" data-cena="150">Mysz - 150 zl <br>
-        <input type="checkbox" class="dodatek" value="Sluchawki - 200 zl" data-cena="200">Sluchawki - 200 zl <br>
-        <input type="checkbox" class="dodatek" value="Kamera - 180 zl" data-cena="180">Kamera - 180 zl <br>
-
+        <input type="checkbox" class="dodatek" value="Monitor - 900 zl" data-cena="900" data-rabat="tak">Monitor - 900 zl <br>
+        <input type="checkbox" class="dodatek" value="Klawiatura - 250 zl" data-cena="250" data-rabat="tak">Klawiatura - 250 zl <br>
+        <input type="checkbox" class="dodatek" value="Mysz - 150 zl" data-cena="150" data-rabat="tak">Mysz - 150 zl <br>
+        <input type="checkbox" class="dodatek" value="Sluchawki - 200 zl" data-cena="200" >Sluchawki - 200 zl <br>
+        <input type="checkbox" class="dodatek" value="Kamera - 180 zl" data-cena="180" >Kamera - 180 zl <br>
     <br>
+    <p id="rabat"></p>
     <img id="podglad" src="" width="300">
     <br>
     <p id="suma"></p>
