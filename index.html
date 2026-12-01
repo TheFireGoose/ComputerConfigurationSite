@@ -53,7 +53,7 @@
             }
         });
 
-            if(ileKomplet == 3){
+            if(ileKomplet >= 3){
                 rabat = sumaKomplet * 0.05;
                 suma -= rabat;
                 $("#rabat").text("Rabat za komplet: " + rabat + " zl");
@@ -182,67 +182,67 @@
     <label for="cpu">Wybierz procesor:</label>
     <select id="cpu" class="czesc">
         <option value=""></option>
-        <option value="Intel i3 - 450 zl" data-cena="450">Intel i3 - 450 zl</option>
-        <option value="Intel i5 - 850 zl" data-cena="850">Intel i5 - 850 zl</option>
-        <option value="Ryzen 5 - 950 zl" data-cena="950">Ryzen 5 - 950 zl</option>
-        <option value="Ryzen 7 - 1450 zl" data-cena="1450">Ryzen 7 - 1450 zl</option>
-        <option value="Intel i7 - 1750 zl" data-cena="1750">Intel i7 - 1750 zl</option>
+        <option value="Intel i3 - 450 zl" data-cena="450" data-grade="1">Intel i3 - 450 zl</option>
+        <option value="Intel i5 - 850 zl" data-cena="850" data-grade="2">Intel i5 - 850 zl</option>
+        <option value="Ryzen 5 - 950 zl" data-cena="950" data-grade="3">Ryzen 5 - 950 zl</option>
+        <option value="Ryzen 7 - 1450 zl" data-cena="1450" data-grade="4">Ryzen 7 - 1450 zl</option>
+        <option value="Intel i7 - 1750 zl" data-cena="1750" data-grade="5">Intel i7 - 1750 zl</option>
     </select>
     <label for="motherboard">Wybierz plyte glowna:</label>
     <select id="motherboard" class="czesc">
         <option value=""></option>
-        <option value="Gigabyte H610M (Intel) - 350 zl" data-cena="350" data-base="Intel">Gigabyte H610M (Intel) - 350 zl</option>
-        <option value="ASRock B550M Pro4 (AMD) - 450 zl" data-cena="450" >ASRock B550M Pro4 (AMD) - 450 zl</option>
-        <option value="MSI B760 Gaming Plus (Intel) - 650 zl" data-cena="650" data-base="Intel">MSI B760 Gaming Plus (Intel) - 650 zl</option>
-        <option value="ASUS TUF Gaming B650-PLUS (AMD) - 850 zl" data-cena="850" data-base="AMD">ASUS TUF Gaming B650-PLUS (AMD) - 850 zl</option>
-        <option value="MSI MAG Z790 Tomahawk (Intel) - 1150 zl" data-cena="1150" data-base="Intel">MSI MAG Z790 Tomahawk (Intel) - 1150 zl</option>
+        <option value="Gigabyte H610M (Intel) - 350 zl" data-cena="350" data-base="Intel" data-grade="1">Gigabyte H610M (Intel) - 350 zl</option>
+        <option value="ASRock B550M Pro4 (AMD) - 450 zl" data-cena="450" data-grade="3">ASRock B550M Pro4 (AMD) - 450 zl</option>
+        <option value="MSI B760 Gaming Plus (Intel) - 650 zl" data-cena="650" data-base="Intel" data-grade="2">MSI B760 Gaming Plus (Intel) - 650 zl</option>
+        <option value="ASUS TUF Gaming B650-PLUS (AMD) - 850 zl" data-cena="850" data-base="AMD" data-grade="4">ASUS TUF Gaming B650-PLUS (AMD) - 850 zl</option>
+        <option value="MSI MAG Z790 Tomahawk (Intel) - 1150 zl" data-cena="1150" data-base="Intel" data-grade="5">MSI MAG Z790 Tomahawk (Intel) - 1150 zl</option>
     </select>
     <label for="psu">Wybierz zasilacz:</label>
     <select id="psu" class="czesc">
         <option value=""></option>
-        <option value="SilentiumPC Elementum E2 550W - 220 zl" data-cena="220" data-power="550">SilentiumPC Elementum E2 550W - 220 zl</option>
-        <option value="System Power 10 650W - 320 zl" data-cena="320" data-power="650">System Power 10 650W - 320 zl</option>
-        <option value="ENDORFY Vero L5 Bronze 700W - 350 zl" data-cena="350" data-power="700">ENDORFY Vero L5 Bronze 700W - 350 zl</option>
-        <option value="Corsair RM750e 750W Gold - 520 zl" data-cena="520" data-power="750">Corsair RM750e 750W Gold - 520 zl</option>
-        <option value="Pure Power 12 M 850W Gold - 650 zl" data-cena="650" data-power="850">Pure Power 12 M 850W Gold - 650 zl</option>
+        <option value="SilentiumPC Elementum E2 550W - 220 zl" data-cena="220" data-power="550" data-grade="1">SilentiumPC Elementum E2 550W - 220 zl</option>
+        <option value="System Power 10 650W - 320 zl" data-cena="320" data-power="650" data-grade="2">System Power 10 650W - 320 zl</option>
+        <option value="ENDORFY Vero L5 Bronze 700W - 350 zl" data-cena="350" data-power="700" data-grade="3">ENDORFY Vero L5 Bronze 700W - 350 zl</option>
+        <option value="Corsair RM750e 750W Gold - 520 zl" data-cena="520" data-power="750" data-grade="4">Corsair RM750e 750W Gold - 520 zl</option>
+        <option value="Pure Power 12 M 850W Gold - 650 zl" data-cena="650" data-power="850" data-grade="5">Pure Power 12 M 850W Gold - 650 zl</option>
     </select>
 
     <br>
     <label for="gpu">Wybierz kartę graficzną:</label>
     <select id="gpu" class="czesc">
         <option value=""></option>
-        <option value="RTX 4060 - 1400 zl" data-cena="1400" data-img="RTX4060.png" data-neededpower="550">RTX 4060 - 1400 zl</option>
-        <option value="RTX 4070 - 2800 zl" data-cena="2800" data-img="RTX4070.png" data-neededpower="650">RTX 4070 - 2800 zl</option>
-        <option value="RTX 4080 - 4600 zl" data-cena="4600" data-img="RTX4080.png" data-neededpower="750">RTX 4080 - 4600 zl</option>
-        <option value="RTX 4090 - 8500 zl" data-cena="8500" data-img="RTX4090.png" data-neededpower="850">RTX 4090 - 8500 zl</option>
+        <option value="RTX 4060 - 1400 zl" data-cena="1400" data-img="RTX4060.png" data-neededpower="550" data-grade="1">RTX 4060 - 1400 zl</option>
+        <option value="RTX 4070 - 2800 zl" data-cena="2800" data-img="RTX4070.png" data-neededpower="650" data-grade="2">RTX 4070 - 2800 zl</option>
+        <option value="RTX 4080 - 4600 zl" data-cena="4600" data-img="RTX4080.png" data-neededpower="750" data-grade="3">RTX 4080 - 4600 zl</option>
+        <option value="RTX 4090 - 8500 zl" data-cena="8500" data-img="RTX4090.png" data-neededpower="850" data-grade="5">RTX 4090 - 8500 zl</option>
     </select>
     <br>
     <label for="ram">Wybierz pamięć RAM:</label>
     <select id="ram" class="czesc">
         <option value=""></option>
-        <option value="8 GB RAM - 150 zl" data-cena="150">8 GB - 150 zl</option>
-        <option value="16 GB RAM - 250 zl" data-cena="250">16 GB - 250 zl</option>
-        <option value="32 GB RAM - 480 zl" data-cena="480">32 GB - 480 zl</option>
-        <option value="64 GB RAM - 950 zl" data-cena="950">64 GB - 950 zl</option>
-        <option value="128 GB RAM - 1800 zl" data-cena="1800">128 GB - 1800 zl</option>
+        <option value="8 GB RAM - 150 zl" data-cena="150" data-grade="1">8 GB - 150 zl</option>
+        <option value="16 GB RAM - 250 zl" data-cena="250" data-grade="2">16 GB - 250 zl</option>
+        <option value="32 GB RAM - 480 zl" data-cena="480" data-grade="3">32 GB - 480 zl</option>
+        <option value="64 GB RAM - 950 zl" data-cena="950" data-grade="4">64 GB - 950 zl</option>
+        <option value="128 GB RAM - 1800 zl" data-cena="1800" data-grade="5">128 GB - 1800 zl</option>
     </select>
     <br>
     <label for="dysk">Wybierz dysk:</label>
     <select id="dysk" class="czesc">
         <option value=""></option>
-        <option value="SSD 256 GB - 130 zl" data-cena="130">SSD 256 GB - 130 zl</option>
-        <option value="SSD 512 GB - 200 zl" data-cena="200">SSD 512 GB - 200 zl</option>
-        <option value="SSD 1 TB - 350 zl" data-cena="350">SSD 1 TB - 350 zl</option>
-        <option value="SSD 2 TB - 650 zl" data-cena="650">SSD 2 TB - 650 zl</option>
-        <option value="SSD 4 TB - 1200 zl" data-cena="1200">SSD 4 TB - 1200 zl</option>
+        <option value="SSD 256 GB - 130 zl" data-cena="130" data-grade="1">SSD 256 GB - 130 zl</option>
+        <option value="SSD 512 GB - 200 zl" data-cena="200" data-grade="2">SSD 512 GB - 200 zl</option>
+        <option value="SSD 1 TB - 350 zl" data-cena="350" data-grade="3">SSD 1 TB - 350 zl</option>
+        <option value="SSD 2 TB - 650 zl" data-cena="650" data-grade="4">SSD 2 TB - 650 zl</option>
+        <option value="SSD 4 TB - 1200 zl" data-cena="1200" data-grade="5">SSD 4 TB - 1200 zl</option>
     </select>
     <br>
     <label for="dodatki">Wybierz dodatki:</label><br>
-        <input type="checkbox" class="dodatek" value="Monitor - 900 zl" data-cena="900" data-rabat="tak">Monitor - 900 zl <br>
-        <input type="checkbox" class="dodatek" value="Klawiatura - 250 zl" data-cena="250" data-rabat="tak">Klawiatura - 250 zl <br>
-        <input type="checkbox" class="dodatek" value="Mysz - 150 zl" data-cena="150" data-rabat="tak">Mysz - 150 zl <br>
-        <input type="checkbox" class="dodatek" value="Sluchawki - 200 zl" data-cena="200" >Sluchawki - 200 zl <br>
-        <input type="checkbox" class="dodatek" value="Kamera - 180 zl" data-cena="180" >Kamera - 180 zl <br>
+        <input type="checkbox" class="dodatek" value="Monitor - 900 zl" data-cena="900" data-rabat="tak" data-grade="1">Monitor - 900 zl <br>
+        <input type="checkbox" class="dodatek" value="Klawiatura - 250 zl" data-cena="250" data-rabat="tak" data-grade="1">Klawiatura - 250 zl <br>
+        <input type="checkbox" class="dodatek" value="Mysz - 150 zl" data-cena="150" data-rabat="tak" data-grade="1">Mysz - 150 zl <br>
+        <input type="checkbox" class="dodatek" value="Sluchawki - 200 zl" data-cena="200" data-rabat="tak" data-grade="1">Sluchawki - 200 zl <br>
+        <input type="checkbox" class="dodatek" value="Kamera - 180 zl" data-cena="180" data-rabat="tak" data-grade="1">Kamera - 180 zl <br>
     <br>
     <p id="rabat"></p>
     <img id="podglad" src="" width="300">
