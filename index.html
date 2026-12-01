@@ -47,7 +47,7 @@
         // Suma dodatkow i rabat za komplet
         $(".dodatek:checked").each(function(){
             suma += Number($(this).attr("data-cena"));
-            if($(this).attr("data-komplet") == "tak"){
+            if($(this).attr("data-rabat") == "tak"){
                 sumaKomplet += Number($(this).attr("data-cena"));
                 ileKomplet++;
             }
@@ -144,6 +144,7 @@
             ["Monitor - 900 zl", "Klawiatura - 250 zl", "Mysz - 150 zl"]
             );
             przelicz()
+             $("#gpu").change();
         });
 
         $("#gaming").click(function() {
@@ -157,6 +158,7 @@
                 ["Monitor - 900 zl", "Klawiatura - 250 zl", "Mysz - 150 zl", "Sluchawki - 200 zl"]
             );
             przelicz()
+             $("#gpu").change();
         });
 
         $("#streaming").click(function() {
@@ -170,6 +172,7 @@
                 ["Monitor - 900 zl", "Klawiatura - 250 zl", "Mysz - 150 zl", "Sluchawki - 200 zl", "Kamera - 180 zl"]
             );
             przelicz()
+            $("#gpu").change();
         });         
     });
     </script>
