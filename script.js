@@ -61,6 +61,35 @@ $(function () {
                 $("#ostrzezenie").text("Przekroczono budzet").css("color", "red");
             }
         }
+        
+        // Sprawdzenie zgodnosci wszystkich par
+        let czesci = ["cpu", "motherboard", "psu", "gpu", "ram", "dysk"];
+        let nazwy = ["Procesor", "Plyta glowna", "Zasilacz", "Karta graficzna", "RAM", "Dysk"];
+        let bledy = "";
+        let pary = 0;
+
+        for(let i = 0; i < czesci.length; i++){
+            for(let j = i + 1; j < czesci.length; j++){
+                if($("#" + czesci[i]).val() != "" && $("#" + czesci[j]).val() != ""){
+                    pary++;
+                    let a = Number($("#" + czesci[i] + " option:selected").attr("data-grade"));
+                    let b = Number($("#" + czesci[j] + " option:selected").attr("data-grade"));
+
+                    if(a - b >= 3){
+                        bledy += nazwy[j] + " jest za slaby w porownaniu z: " + nazwy[i] + "<br>";
+                    } else if(b - a >= 3){
+                        bledy += nazwy[i] + " jest za slaby w porownaniu z: " + nazwy[j] + "<br>";
+                    }
+                }
+            }
+        }
+
+        $("#zgodnosc").html("");
+        if(bledy != ""){
+            $("#zgodnosc").html(bledy).css("color", "red");
+        } else if(pary > 0){
+            $("#zgodnosc").text("Wszystkie elementy sa zgodne").css("color", "green");
+        }
 
     }
     // Funkcja ustawiajaca konfiguracje
