@@ -77,6 +77,8 @@
         <input type="checkbox" class="dodatek" value="Sluchawki - 200 zl" data-cena="200" data-rabat="tak" data-grade="1">Sluchawki - 200 zl <br>
         <input type="checkbox" class="dodatek" value="Kamera - 180 zl" data-cena="180" data-rabat="tak" data-grade="1">Kamera - 180 zl <br>
     <br>
+
+    <div id="podsumowanie" style="display: none;">
     <p id="rabat"></p>
     <img id="podglad" src="" width="300" hidden="">
     <br>
@@ -84,6 +86,9 @@
     <h1 id="tytul">Twoj zestaw</h1>
     <ul id="zestaw"></ul>
     <br>
+    <div>
+        
+    </div>
     <label for="raty">Wybierz ilosc rat:</label>
         <select id="raty">
             <option value="1">1</option>
@@ -91,15 +96,18 @@
             <option value="12">12</option>
             <option value="24">24</option>
         </select>
-    <p id="rata">Rata miesieczna: 0.00 zl</p>
+    <p id="rata" >Rata miesieczna: 0.00 zl</p>
     <br>
-    <label for="budzet">Podaj swoj budzet:</label>
-    <input type="text" id="budzet">
-
     <p id="blad"></p>
     <p id="zgodnosc"></p>
     <p id="ostrzezenie"></p>
-    <button type="button" id="reset">Resetuj konfiguracje</button>
+    <br> 
+    </div>
+
+    <label for="budzet">Podaj swoj budzet:</label>
+    <input type="text" id="budzet">
+    <br>
+    <button type="button" id="reset" style="margin-top: 15px;">Resetuj konfiguracje</button>
     <button type="button" id="dobierz">Dobierz zestaw</button>
     <p id="rekomendacja"></p>
 </body>

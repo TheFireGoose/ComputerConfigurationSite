@@ -90,6 +90,11 @@ $(function () {
             $("#zgodnosc").text("Wszystkie elementy sa zgodne").css("color", "green");
         }
 
+        if ($("#zestaw li").length > 0) {
+            $("#podsumowanie").show();
+        } else {
+            $("#podsumowanie").hide();
+        }
     }
 
      $("#dobierz").click(function(){
@@ -116,13 +121,27 @@ $(function () {
                 suma += Number($(this).attr("data-cena"));
             });
 
+           
             if(suma <= dostepne){
                 znaleziono = true;
             }
         }
 
         if(znaleziono){
+            let zostalo = dostepne;
+            $(".czesc option:selected").each(function(){
+                zostalo -= Number($(this).attr("data-cena"));
+            });
+            $(".dodatek:not(:checked)").each(function(){
+                let cena = Number($(this).attr("data-cena"));
+                if(cena <= zostalo){
+                    $(this).prop("checked", true);
+                    zostalo -= cena;
+                }
+            });
             $("#rekomendacja").text("Dobrano zestaw").css("color", "green");
+        } else if(dostepne < 0){
+            $("#rekomendacja").text("Podaj budzetu").css("color", "red");
         } else {
             $(".czesc").val("");
             $(".dodatek").prop("checked", false);
@@ -162,7 +181,13 @@ $(function () {
     // Zmiana obrazu karty graficznej
     $("#gpu").change(function () {
         let obrazek = $("#gpu option:selected").attr("data-img");
-        $("#podglad").attr("src", "img/" + obrazek);
+        let $podglad = $("#podglad");
+
+        if (obrazek) {
+            $podglad.attr("src", "img/" + obrazek).prop("hidden", false);
+        } else {
+            $podglad.attr("src", "").prop("hidden", true);
+        }
     });
 
 
