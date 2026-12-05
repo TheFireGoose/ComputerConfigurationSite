@@ -41,7 +41,6 @@ $(function () {
         $("#suma").text("Suma za wszystkie elementy: " + suma + " zł");
         $("#rata").text("Rata miesieczna: " + (suma / raty).toFixed(2) + " zl");
 
-
         // Wyswietlanie zestawu
         $(".czesc option:selected").each(function () {
             if ($(this).val() != "") {
@@ -92,6 +91,48 @@ $(function () {
         }
 
     }
+
+     $("#dobierz").click(function(){
+        let dostepne = Number($("#budzet").val());
+        let znaleziono = false;
+
+        $(".dodatek:checked").each(function(){
+            dostepne -= Number($(this).attr("data-cena"));
+        });
+        
+        for(let poziom = 5; poziom >= 1 && !znaleziono; poziom--){
+            let suma = 0;
+
+            $(".czesc").each(function(){
+                $(this).children("option").each(function(){
+                    if($(this).val() != "" && Number($(this).attr("data-grade")) <= poziom){
+                        $(this).parent().val($(this).val());
+                    }
+                });
+            });
+
+
+            $(".czesc option:selected").each(function(){
+                suma += Number($(this).attr("data-cena"));
+            });
+
+            if(suma <= dostepne){
+                znaleziono = true;
+            }
+        }
+
+        if(znaleziono){
+            $("#rekomendacja").text("Dobrano zestaw").css("color", "green");
+        } else {
+            $(".czesc").val("");
+            $(".dodatek").prop("checked", false);
+            $("#rekomendacja").text("Za maly budzet").css("color", "red");
+        }
+
+        $("#gpu").change();
+        przelicz();
+    });
+
     // Funkcja ustawiajaca konfiguracje
     function ustaw(cpu, motherboard, psu, gpu, ram, dysk, dodatki = []) {
         $("#cpu").val(cpu)
@@ -133,6 +174,7 @@ $(function () {
         $(".dodatek").prop("checked", false);
         $("#budzet").val("");
         $("#podglad").attr("src", "");
+        przelicz();
     });
 
 
