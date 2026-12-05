@@ -6,6 +6,7 @@ $(function () {
         let sumaKomplet = 0;
         let rabat = 0;
         let ileKomplet = 0;
+        
 
         $("#zestaw").empty();
         $("#blad").text("");
@@ -66,6 +67,15 @@ $(function () {
         let nazwy = ["Procesor", "Plyta glowna", "Zasilacz", "Karta graficzna", "RAM", "Dysk"];
         let bledy = "";
         let pary = 0;
+        let cpuBase = $("#cpu option:selected").attr("data-base");
+        let motherboardBase = $("#motherboard option:selected").attr("data-base");
+
+        if (cpuBase && motherboardBase && cpuBase !== motherboardBase) {
+            bledy += "Procesor i plyta glowna sa niezgodne<br>";
+            $(".czesc").not("#cpu, #motherboard").attr("disabled", true);
+        } else {
+            $(".czesc").attr("disabled", false);
+        }
 
         for(let i = 0; i < czesci.length; i++){
             for(let j = i + 1; j < czesci.length; j++){
@@ -107,15 +117,23 @@ $(function () {
         
         for(let poziom = 5; poziom >= 1 && !znaleziono; poziom--){
             let suma = 0;
+            let baseCpu = $("#cpu option:selected").attr("data-base");
 
-            $(".czesc").each(function(){
-                $(this).children("option").each(function(){
-                    if($(this).val() != "" && Number($(this).attr("data-grade")) <= poziom){
-                        $(this).parent().val($(this).val());
+            $("#motherboard option").each(function () {
+                if ($(this).val() != "" && $(this).attr("data-base") == baseCpu && Number($(this).attr("data-grade")) <= poziom) {
+                    $("#motherboard").val($(this).val());
+                }
+            });
+            $(".czesc").each(function () {
+                let najGrade = 0;
+                $(this).find("option").each(function () {
+                    let grade = Number($(this).attr("data-grade"));
+                    if ($(this).val() != "" && grade <= poziom && grade > najGrade) {
+                        najGrade = grade;
+                        $(this).closest("select").val($(this).val());
                     }
                 });
             });
-
 
             $(".czesc option:selected").each(function(){
                 suma += Number($(this).attr("data-cena"));
@@ -142,6 +160,7 @@ $(function () {
             $("#rekomendacja").text("Dobrano zestaw").css("color", "green");
         } else if(dostepne < 0){
             $("#rekomendacja").text("Podaj budzetu").css("color", "red");
+            Reset();
         } else {
             $(".czesc").val("");
             $(".dodatek").prop("checked", false);
@@ -165,8 +184,20 @@ $(function () {
         dodatki.forEach(function (nazwa) {
             $('.dodatek[value="' + nazwa + '"]').prop("checked", true);
         });
+        $("#rekomendacja").text("");
     }
 
+
+    function Reset() {
+            $("select").each(function () {
+                $(this).prop("selectedIndex", 0).change();
+            });
+            $(".dodatek").prop("checked", false);
+            $("#budzet").val("");
+            $("#podglad").attr("src", "");
+            $("#rekomendacja").text("");
+            przelicz();
+        }
 
     // Wywolanie funkcji przelicz
     $(".czesc, .dodatek, #raty").change(function () {
@@ -175,6 +206,11 @@ $(function () {
 
     $("#budzet").on("input", function () {
         przelicz();
+    });
+
+    // Resetowanie konfiguracji
+    $("#reset").click(function () {
+        Reset();
     });
 
 
@@ -190,19 +226,7 @@ $(function () {
         }
     });
 
-
-    // Resetowanie konfiguracji
-    $("#reset").click(function () {
-        $("select").each(function () {
-            $(this).prop("selectedIndex", 0).change();
-        });
-        $(".dodatek").prop("checked", false);
-        $("#budzet").val("");
-        $("#podglad").attr("src", "");
-        przelicz();
-    });
-
-
+    
     // Ustawienie gotowych konfiguracji
     $("#biuro").click(function () {
         ustaw(

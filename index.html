@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Konfigurator</title>
     <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,23 +14,33 @@
     <button type="button" id="gaming">Gaming</button>
     <button type="button" id="streaming">Streaming</button>
     <label for="cpu">Wybierz procesor:</label>
-    <select id="cpu" class="czesc">
-        <option value=""></option>
-        <option value="Intel i3 - 450 zl" data-cena="450" data-grade="1">Intel i3 - 450 zl</option>
-        <option value="Intel i5 - 850 zl" data-cena="850" data-grade="2">Intel i5 - 850 zl</option>
-        <option value="Ryzen 5 - 950 zl" data-cena="950" data-grade="3">Ryzen 5 - 950 zl</option>
-        <option value="Ryzen 7 - 1450 zl" data-cena="1450" data-grade="4">Ryzen 7 - 1450 zl</option>
-        <option value="Intel i7 - 1750 zl" data-cena="1750" data-grade="5">Intel i7 - 1750 zl</option>
+    <select class="selectpicker czesc" id="cpu">
+    <option value=""></option>
+    <optgroup label="Intel">
+            <option value="Intel i3 - 450 zl" data-cena="450" data-base="Intel" data-grade="1">Intel i3 - 450 zl</option>
+            <option value="Intel i5 - 850 zl" data-cena="850" data-base="Intel" data-grade="2">Intel i5 - 850 zl</option>
+            <option value="Intel i7 - 1750 zl" data-cena="1750" data-base="Intel" data-grade="5">Intel i7 - 1750 zl</option>
+        </optgroup>
+        <optgroup label="AMD">
+            <option value="Ryzen 5 - 950 zl" data-cena="950" data-base="AMD" data-grade="3">Ryzen 5 - 950 zl</option>
+            <option value="Ryzen 7 - 1450 zl" data-cena="1450" data-base="AMD" data-grade="4">Ryzen 7 - 1450 zl</option>
+        </optgroup>
     </select>
     <label for="motherboard">Wybierz plyte glowna:</label>
-    <select id="motherboard" class="czesc">
-        <option value=""></option>
-        <option value="Gigabyte H610M (Intel) - 350 zl" data-cena="350" data-base="Intel" data-grade="1">Gigabyte H610M (Intel) - 350 zl</option>
-        <option value="ASRock B550M Pro4 (AMD) - 450 zl" data-cena="450" data-grade="3">ASRock B550M Pro4 (AMD) - 450 zl</option>
-        <option value="MSI B760 Gaming Plus (Intel) - 650 zl" data-cena="650" data-base="Intel" data-grade="2">MSI B760 Gaming Plus (Intel) - 650 zl</option>
-        <option value="ASUS TUF Gaming B650-PLUS (AMD) - 850 zl" data-cena="850" data-base="AMD" data-grade="4">ASUS TUF Gaming B650-PLUS (AMD) - 850 zl</option>
-        <option value="MSI MAG Z790 Tomahawk (Intel) - 1150 zl" data-cena="1150" data-base="Intel" data-grade="5">MSI MAG Z790 Tomahawk (Intel) - 1150 zl</option>
+    <select class="selectpicker czesc" id="motherboard">
+    <option value=""></option>
+    <optgroup label="Intel">
+            <option value=""></option>
+            <option value="Gigabyte H610M (Intel) - 350 zl" data-cena="350" data-base="Intel" data-grade="1">Gigabyte H610M (Intel) - 350 zl</option>
+            <option value="MSI B760 Gaming Plus (Intel) - 650 zl" data-cena="650" data-base="Intel" data-grade="2">MSI B760 Gaming Plus (Intel) - 650 zl</option>
+            <option value="MSI MAG Z790 Tomahawk (Intel) - 1150 zl" data-cena="1150" data-base="Intel" data-grade="5">MSI MAG Z790 Tomahawk (Intel) - 1150 zl</option>
+        </optgroup>
+        <optgroup label="AMD">
+            <option value="ASRock B550M Pro4 (AMD) - 450 zl" data-cena="450" data-base="AMD" data-grade="3">ASRock B550M Pro4 (AMD) - 450 zl</option>
+            <option value="ASUS TUF Gaming B650-PLUS (AMD) - 850 zl" data-cena="850" data-base="AMD" data-grade="4">ASUS TUF Gaming B650-PLUS (AMD) - 850 zl</option>
+        </optgroup>
     </select>
+
     <label for="psu">Wybierz zasilacz:</label>
     <select id="psu" class="czesc">
         <option value=""></option>
@@ -110,5 +121,8 @@
     <button type="button" id="reset" style="margin-top: 15px;">Resetuj konfiguracje</button>
     <button type="button" id="dobierz">Dobierz zestaw</button>
     <p id="rekomendacja"></p>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
 </body>
 </html>
