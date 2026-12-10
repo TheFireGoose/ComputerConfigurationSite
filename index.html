@@ -10,117 +10,115 @@
 </head>
 <body>
     <script src="script.js"></script>
-    <button type="button" id="biuro">Biuro</button>
+    <button type="button" id="office">Biuro</button>
     <button type="button" id="gaming">Gaming</button>
     <button type="button" id="streaming">Streaming</button>
+
     <label for="cpu">Wybierz procesor:</label>
-    <select class="selectpicker czesc" id="cpu">
+    <select class="selectpicker part" id="cpu">
     <option value=""></option>
     <optgroup label="Intel">
-            <option value="Intel i3 - 450 zl" data-cena="450" data-base="Intel" data-grade="1">Intel i3 - 450 zl</option>
-            <option value="Intel i5 - 850 zl" data-cena="850" data-base="Intel" data-grade="2">Intel i5 - 850 zl</option>
-            <option value="Intel i7 - 1750 zl" data-cena="1750" data-base="Intel" data-grade="5">Intel i7 - 1750 zl</option>
+            <option value="Intel i3 - 450 zł" data-price="450" data-base="Intel" data-grade="1">Intel i3 - 450 zł</option>
+            <option value="Intel i5 - 850 zł" data-price="850" data-base="Intel" data-grade="2">Intel i5 - 850 zł</option>
+            <option value="Intel i7 - 1750 zł" data-price="1750" data-base="Intel" data-grade="5">Intel i7 - 1750 zł</option>
         </optgroup>
         <optgroup label="AMD">
-            <option value="Ryzen 5 - 950 zl" data-cena="950" data-base="AMD" data-grade="3">Ryzen 5 - 950 zl</option>
-            <option value="Ryzen 7 - 1450 zl" data-cena="1450" data-base="AMD" data-grade="4">Ryzen 7 - 1450 zl</option>
+            <option value="Ryzen 5 - 950 zł" data-price="950" data-base="AMD" data-grade="3">Ryzen 5 - 950 zł</option>
+            <option value="Ryzen 7 - 1450 zł" data-price="1450" data-base="AMD" data-grade="4">Ryzen 7 - 1450 zł</option>
         </optgroup>
     </select>
     <label for="motherboard">Wybierz plyte glowna:</label>
-    <select class="selectpicker czesc" id="motherboard">
+    <select class="selectpicker part" id="motherboard">
     <option value=""></option>
     <optgroup label="Intel">
             <option value=""></option>
-            <option value="Gigabyte H610M (Intel) - 350 zl" data-cena="350" data-base="Intel" data-grade="1">Gigabyte H610M (Intel) - 350 zl</option>
-            <option value="MSI B760 Gaming Plus (Intel) - 650 zl" data-cena="650" data-base="Intel" data-grade="2">MSI B760 Gaming Plus (Intel) - 650 zl</option>
-            <option value="MSI MAG Z790 Tomahawk (Intel) - 1150 zl" data-cena="1150" data-base="Intel" data-grade="5">MSI MAG Z790 Tomahawk (Intel) - 1150 zl</option>
+            <option value="Gigabyte H610M (Intel) - 350 zł" data-price="350" data-base="Intel" data-grade="1">Gigabyte H610M (Intel) - 350 zł</option>
+            <option value="MSI B760 Gaming Plus (Intel) - 650 zł" data-price="650" data-base="Intel" data-grade="2">MSI B760 Gaming Plus (Intel) - 650 zł</option>
+            <option value="MSI MAG Z790 Tomahawk (Intel) - 1150 zł" data-price="1150" data-base="Intel" data-grade="5">MSI MAG Z790 Tomahawk (Intel) - 1150 zł</option>
         </optgroup>
         <optgroup label="AMD">
-            <option value="ASRock B550M Pro4 (AMD) - 450 zl" data-cena="450" data-base="AMD" data-grade="3">ASRock B550M Pro4 (AMD) - 450 zl</option>
-            <option value="ASUS TUF Gaming B650-PLUS (AMD) - 850 zl" data-cena="850" data-base="AMD" data-grade="4">ASUS TUF Gaming B650-PLUS (AMD) - 850 zl</option>
+            <option value="ASRock B550M Pro4 (AMD) - 450 zł" data-price="450" data-base="AMD" data-grade="3">ASRock B550M Pro4 (AMD) - 450 zł</option>
+            <option value="ASUS TUF Gaming B650-PLUS (AMD) - 850 zł" data-price="850" data-base="AMD" data-grade="4">ASUS TUF Gaming B650-PLUS (AMD) - 850 zł</option>
         </optgroup>
     </select>
 
     <label for="psu">Wybierz zasilacz:</label>
-    <select id="psu" class="czesc">
+    <select id="psu" class="part">
         <option value=""></option>
-        <option value="SilentiumPC Elementum E2 550W - 220 zl" data-cena="220" data-power="550" data-grade="1">SilentiumPC Elementum E2 550W - 220 zl</option>
-        <option value="System Power 10 650W - 320 zl" data-cena="320" data-power="650" data-grade="2">System Power 10 650W - 320 zl</option>
-        <option value="ENDORFY Vero L5 Bronze 700W - 350 zl" data-cena="350" data-power="700" data-grade="3">ENDORFY Vero L5 Bronze 700W - 350 zl</option>
-        <option value="Corsair RM750e 750W Gold - 520 zl" data-cena="520" data-power="750" data-grade="4">Corsair RM750e 750W Gold - 520 zl</option>
-        <option value="Pure Power 12 M 850W Gold - 650 zl" data-cena="650" data-power="850" data-grade="5">Pure Power 12 M 850W Gold - 650 zl</option>
+        <option value="SilentiumPC Elementum E2 550W - 220 zł" data-price="220" data-power="550" data-grade="1">SilentiumPC Elementum E2 550W - 220 zł</option>
+        <option value="System Power 10 650W - 320 zł" data-price="320" data-power="650" data-grade="2">System Power 10 650W - 320 zł</option>
+        <option value="ENDORFY Vero L5 Bronze 700W - 350 zł" data-price="350" data-power="700" data-grade="3">ENDORFY Vero L5 Bronze 700W - 350 zł</option>
+        <option value="Corsair RM750e 750W Gold - 520 zł" data-price="520" data-power="750" data-grade="4">Corsair RM750e 750W Gold - 520 zł</option>
+        <option value="Pure Power 12 M 850W Gold - 650 zł" data-price="650" data-power="850" data-grade="5">Pure Power 12 M 850W Gold - 650 zł</option>
     </select>
 
     <br>
     <label for="gpu">Wybierz kartę graficzną:</label>
-    <select id="gpu" class="czesc">
+    <select id="gpu" class="part">
         <option value=""></option>
-        <option value="RTX 4060 - 1400 zl" data-cena="1400" data-img="RTX4060.png" data-neededpower="550" data-grade="1">RTX 4060 - 1400 zl</option>
-        <option value="RTX 4070 - 2800 zl" data-cena="2800" data-img="RTX4070.png" data-neededpower="650" data-grade="2">RTX 4070 - 2800 zl</option>
-        <option value="RTX 4080 - 4600 zl" data-cena="4600" data-img="RTX4080.png" data-neededpower="750" data-grade="3">RTX 4080 - 4600 zl</option>
-        <option value="RTX 4090 - 8500 zl" data-cena="8500" data-img="RTX4090.png" data-neededpower="850" data-grade="5">RTX 4090 - 8500 zl</option>
+        <option value="RTX 4060 - 1400 zł" data-price="1400" data-img="RTX4060.png" data-neededpower="550" data-grade="1">RTX 4060 - 1400 zł</option>
+        <option value="RTX 4070 - 2800 zł" data-price="2800" data-img="RTX4070.png" data-neededpower="650" data-grade="2">RTX 4070 - 2800 zł</option>
+        <option value="RTX 4080 - 4600 zł" data-price="4600" data-img="RTX4080.png" data-neededpower="750" data-grade="3">RTX 4080 - 4600 zł</option>
+        <option value="RTX 4090 - 8500 zł" data-price="8500" data-img="RTX4090.png" data-neededpower="850" data-grade="5">RTX 4090 - 8500 zł</option>
     </select>
     <br>
     <label for="ram">Wybierz pamięć RAM:</label>
-    <select id="ram" class="czesc">
+    <select id="ram" class="part">
         <option value=""></option>
-        <option value="8 GB RAM - 150 zl" data-cena="150" data-grade="1">8 GB - 150 zl</option>
-        <option value="16 GB RAM - 250 zl" data-cena="250" data-grade="2">16 GB - 250 zl</option>
-        <option value="32 GB RAM - 480 zl" data-cena="480" data-grade="3">32 GB - 480 zl</option>
-        <option value="64 GB RAM - 950 zl" data-cena="950" data-grade="4">64 GB - 950 zl</option>
-        <option value="128 GB RAM - 1800 zl" data-cena="1800" data-grade="5">128 GB - 1800 zl</option>
+        <option value="8 GB RAM - 150 zł" data-price="150" data-grade="1">8 GB - 150 zł</option>
+        <option value="16 GB RAM - 250 zł" data-price="250" data-grade="2">16 GB - 250 zł</option>
+        <option value="32 GB RAM - 480 zł" data-price="480" data-grade="3">32 GB - 480 zł</option>
+        <option value="64 GB RAM - 950 zł" data-price="950" data-grade="4">64 GB - 950 zł</option>
+        <option value="128 GB RAM - 1800 zł" data-price="1800" data-grade="5">128 GB - 1800 zł</option>
     </select>
     <br>
-    <label for="dysk">Wybierz dysk:</label>
-    <select id="dysk" class="czesc">
+    <label for="drive">Wybierz dysk:</label>
+    <select id="drive" class="part">
         <option value=""></option>
-        <option value="SSD 256 GB - 130 zl" data-cena="130" data-grade="1">SSD 256 GB - 130 zl</option>
-        <option value="SSD 512 GB - 200 zl" data-cena="200" data-grade="2">SSD 512 GB - 200 zl</option>
-        <option value="SSD 1 TB - 350 zl" data-cena="350" data-grade="3">SSD 1 TB - 350 zl</option>
-        <option value="SSD 2 TB - 650 zl" data-cena="650" data-grade="4">SSD 2 TB - 650 zl</option>
-        <option value="SSD 4 TB - 1200 zl" data-cena="1200" data-grade="5">SSD 4 TB - 1200 zl</option>
+        <option value="SSD 256 GB - 130 zł" data-price="130" data-grade="1">SSD 256 GB - 130 zł</option>
+        <option value="SSD 512 GB - 200 zł" data-price="200" data-grade="2">SSD 512 GB - 200 zł</option>
+        <option value="SSD 1 TB - 350 zł" data-price="350" data-grade="3">SSD 1 TB - 350 zł</option>
+        <option value="SSD 2 TB - 650 zł" data-price="650" data-grade="4">SSD 2 TB - 650 zł</option>
+        <option value="SSD 4 TB - 1200 zł" data-price="1200" data-grade="5">SSD 4 TB - 1200 zł</option>
     </select>
     <br>
-    <label for="dodatki">Wybierz dodatki:</label><br>
-        <input type="checkbox" class="dodatek" value="Monitor - 900 zl" data-cena="900" data-rabat="tak" data-grade="1">Monitor - 900 zl <br>
-        <input type="checkbox" class="dodatek" value="Klawiatura - 250 zl" data-cena="250" data-rabat="tak" data-grade="1">Klawiatura - 250 zl <br>
-        <input type="checkbox" class="dodatek" value="Mysz - 150 zl" data-cena="150" data-rabat="tak" data-grade="1">Mysz - 150 zl <br>
-        <input type="checkbox" class="dodatek" value="Sluchawki - 200 zl" data-cena="200" data-rabat="tak" data-grade="1">Sluchawki - 200 zl <br>
-        <input type="checkbox" class="dodatek" value="Kamera - 180 zl" data-cena="180" data-rabat="tak" data-grade="1">Kamera - 180 zl <br>
+    <label for="accessories">Wybierz dodatki:</label><br>
+        <input type="checkbox" class="accessory" value="Monitor - 900 zł" data-price="900" data-discount="tak" data-grade="1">Monitor - 900 zł <br>
+        <input type="checkbox" class="accessory" value="Klawiatura - 250 zł" data-price="250" data-discount="tak" data-grade="1">Klawiatura - 250 zł <br>
+        <input type="checkbox" class="accessory" value="Mysz - 150 zł" data-price="150" data-discount="tak" data-grade="1">Mysz - 150 zł <br>
+        <input type="checkbox" class="accessory" value="Sluchawki - 200 zł" data-price="200" data-discount="tak" data-grade="1">Sluchawki - 200 zł <br>
+        <input type="checkbox" class="accessory" value="Kamera - 180 zł" data-price="180" data-discount="tak" data-grade="1">Kamera - 180 zł <br>
     <br>
 
-    <div id="podsumowanie" style="display: none;">
-    <p id="rabat"></p>
-    <img id="podglad" src="" width="300" hidden="">
-    <br>
-    <p id="suma"></p>
-    <h1 id="tytul">Twoj zestaw</h1>
-    <ul id="zestaw"></ul>
-    <br>
-    <div>
-        
+    <div id="summary" style="display: none;">
+        <p id="discountField"></p>
+        <img id="preview" src="" width="300" hidden="">
+        <br>
+        <p id="total"></p>
+        <h1 id="title">Twoj zestaw</h1>
+        <ul id="package"></ul>
+        <br>
     </div>
-    <label for="raty">Wybierz ilosc rat:</label>
-        <select id="raty">
+    <label for="installments">Wybierz ilosc rat:</label>
+        <select id="installments">
             <option value="1">1</option>
             <option value="6">6</option>
             <option value="12">12</option>
             <option value="24">24</option>
         </select>
-    <p id="rata" >Rata miesieczna: 0.00 zl</p>
+    <p id="installmentAmount">Rata miesieczna: 0.00 zł</p>
     <br>
-    <p id="blad"></p>
-    <p id="zgodnosc"></p>
-    <p id="ostrzezenie"></p>
+    <p id="budgetError"></p>
+    <p id="compatibility"></p>
+    <p id="budgetWarning"></p>
     <br> 
-    </div>
 
-    <label for="budzet">Podaj swoj budzet:</label>
-    <input type="text" id="budzet">
+    <label for="budget">Podaj swoj budzet:</label>
+    <input type="text" id="budget">
     <br>
     <button type="button" id="reset" style="margin-top: 15px;">Resetuj konfiguracje</button>
-    <button type="button" id="dobierz">Dobierz zestaw</button>
-    <p id="rekomendacja"></p>
+    <button type="button" id="configure">Dobierz zestaw</button>
+    <p id="recommendation"></p>
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>

@@ -1,272 +1,274 @@
 $(function () {
-    function przelicz() {
-        let suma = 0;
-        let raty = Number($("#raty").val());
-        let budzet = $("#budzet").val().trim();
-        let sumaKomplet = 0;
-        let rabat = 0;
-        let ileKomplet = 0;
+    function calculate() {
+        let total = 0;
+        let installments = Number($("#installments").val());
+        let budget = $("#budget").val().trim();
+        let completeSetTotal = 0;
+        let discount = 0;
+        let completeItemCount = 0;
         
+        $("#package").empty();
+        $("#budgetError").text("");
+        $("#budgetWarning").text("");
+        $("#compatibility").text("");
 
-        $("#zestaw").empty();
-        $("#blad").text("");
-        $("#ostrzezenie").text("");
-
-        // Pocztek sumy 
-        $(".czesc option:selected").each(function () {
+        // Start the total
+        $(".part option:selected").each(function () {
             if ($(this).val() != "") {
-                suma += Number($(this).attr("data-cena"));
+                total += Number($(this).attr("data-price"));
             }
         });
 
 
-        // Suma dodatkow i rabat za komplet
-        $(".dodatek:checked").each(function () {
-            suma += Number($(this).attr("data-cena"));
-            if ($(this).attr("data-rabat") == "tak") {
-                sumaKomplet += Number($(this).attr("data-cena"));
-                ileKomplet++;
+        // Add accessories and complete-set discount
+        $(".accessory:checked").each(function () {
+            total += Number($(this).attr("data-price"));
+            if ($(this).attr("data-discount") == "tak") {
+                completeSetTotal += Number($(this).attr("data-price"));
+                completeItemCount++;
             }
         });
 
-        if (ileKomplet >= 3) {
-            rabat = sumaKomplet * 0.05;
-            suma -= rabat;
-            $("#rabat").text("Rabat za komplet: " + rabat + " zl");
+        if (completeItemCount >= 3) {
+            discount = completeSetTotal * 0.05;
+            total -= discount;
+            $("#discountField").text("Rabat za komplet: " + discount + " zł");
         } else {
-            $("#rabat").text("");
+            $("#discountField").text("");
         }
 
 
-        // Wyswietlanie sumy i raty
-        $("#suma").text("Suma za wszystkie elementy: " + suma + " zł");
-        $("#rata").text("Rata miesieczna: " + (suma / raty).toFixed(2) + " zl");
+        // Display total and installment
+        $("#total").text("Suma za wszystkie elementy: " + total + " zł");
+        $("#installmentAmount").text("Rata miesieczna: " + (total / installments).toFixed(2) + " zł");
 
-        // Wyswietlanie zestawu
-        $(".czesc option:selected").each(function () {
+        // Display selected package
+        $(".part option:selected").each(function () {
             if ($(this).val() != "") {
-                $("#zestaw").append("<li>" + $(this).val() + "</li>");
+                $("#package").append("<li>" + $(this).val() + "</li>");
             }
         });
 
-        $(".dodatek:checked").each(function () {
-            $("#zestaw").append("<li>" + $(this).val() + "</li>");
+        $(".accessory:checked").each(function () {
+            $("#package").append("<li>" + $(this).val() + "</li>");
         });
 
-        // Sprawdzenie budzetu
-        if (budzet != "") {
-            if (isNaN(budzet) || Number(budzet) <= 0) {
-                $("#blad").text("Budzet musi byc liczba").css("color", "red");
-            } else if (suma > Number(budzet)) {
-                $("#ostrzezenie").text("Przekroczono budzet").css("color", "red");
+        // Check budget
+        if (budget != "") {
+            if (isNaN(budget) || Number(budget) <= 0) {
+                $("#budgetError").text("Budzet musi byc liczba").css("color", "red");
+            } else if (total > Number(budget)) {
+                $("#budgetWarning").text("Przekroczono budzet").css("color", "red");
             }
         }
         
-        // Sprawdzenie zgodnosci wszystkich par
-        let czesci = ["cpu", "motherboard", "psu", "gpu", "ram", "dysk"];
-        let nazwy = ["Procesor", "Plyta glowna", "Zasilacz", "Karta graficzna", "RAM", "Dysk"];
-        let bledy = "";
-        let pary = 0;
-        let cpuBase = $("#cpu option:selected").attr("data-base");
-        let motherboardBase = $("#motherboard option:selected").attr("data-base");
+        // Check all pairs and compare manufacturer compatibility
+        let parts = ["cpu", "motherboard", "psu", "gpu", "ram", "drive"];
+        let partNames = ["Procesor", "Plyta glowna", "Zasilacz", "Karta graficzna", "RAM", "Dysk"];
+        let errors = "";
+        let pairCount = 0;
+        let cpuSocket = $("#cpu option:selected").attr("data-base");
+        let motherboardSocket = $("#motherboard option:selected").attr("data-base");
 
-        if (cpuBase && motherboardBase && cpuBase !== motherboardBase) {
-            bledy += "Procesor i plyta glowna sa niezgodne<br>";
-            $(".czesc").not("#cpu, #motherboard").attr("disabled", true);
+        if (cpuSocket && motherboardSocket && cpuSocket !== motherboardSocket) {
+            errors += "Procesor i plyta glowna sa niezgodne<br>";
+            $(".part").not("#cpu, #motherboard").attr("disabled", true);
         } else {
-            $(".czesc").attr("disabled", false);
+            $(".part").attr("disabled", false);
         }
 
-        for(let i = 0; i < czesci.length; i++){
-            for(let j = i + 1; j < czesci.length; j++){
-                if($("#" + czesci[i]).val() != "" && $("#" + czesci[j]).val() != ""){
-                    pary++;
-                    let a = Number($("#" + czesci[i] + " option:selected").attr("data-grade"));
-                    let b = Number($("#" + czesci[j] + " option:selected").attr("data-grade"));
+        for(let i = 0; i < parts.length; i++){
+            for(let j = i + 1; j < parts.length; j++){
+                if($("#" + parts[i]).val() != "" && $("#" + parts[j]).val() != ""){
+                    pairCount++;
+                    let a = Number($("#" + parts[i] + " option:selected").attr("data-grade"));
+                    let b = Number($("#" + parts[j] + " option:selected").attr("data-grade"));
 
                     if(a - b >= 3){
-                        bledy += nazwy[j] + " jest za slaby w porownaniu z: " + nazwy[i] + "<br>";
+                        errors += partNames[j] + " jest za slaby w porownaniu z: " + partNames[i] + "<br>";
                     } else if(b - a >= 3){
-                        bledy += nazwy[i] + " jest za slaby w porownaniu z: " + nazwy[j] + "<br>";
+                        errors += partNames[i] + " jest za slaby w porownaniu z: " + partNames[j] + "<br>";
                     }
                 }
             }
         }
 
-        $("#zgodnosc").html("");
-        if(bledy != ""){
-            $("#zgodnosc").html(bledy).css("color", "red");
-        } else if(pary > 0){
-            $("#zgodnosc").text("Wszystkie elementy sa zgodne").css("color", "green");
+        $("#compatibility").html("");
+        if(errors != ""){
+            $("#compatibility").html(errors).css("color", "red");
+        } else if(pairCount > 0){
+            $("#compatibility").text("Wszystkie elementy sa zgodne").css("color", "green");
         }
 
-        if ($("#zestaw li").length > 0) {
-            $("#podsumowanie").show();
+        if ($("#package li").length > 0) {
+            $("#summary").show();
         } else {
-            $("#podsumowanie").hide();
+            $("#summary").hide();
         }
     }
 
-     $("#dobierz").click(function(){
-        let dostepne = Number($("#budzet").val());
-        let znaleziono = false;
 
-        $(".dodatek:checked").each(function(){
-            dostepne -= Number($(this).attr("data-cena"));
+    // Configure a package based on grade and budget, including CPU and motherboard compatibility
+     $("#configure").click(function(){
+        let availableBudget = Number($("#budget").val());
+        let found = false;
+
+        $(".accessory:checked").each(function(){
+            availableBudget -= Number($(this).attr("data-price"));
         });
         
-        for(let poziom = 5; poziom >= 1 && !znaleziono; poziom--){
-            let suma = 0;
-            let baseCpu = $("#cpu option:selected").attr("data-base");
+        for(let level = 5; level >= 1 && !found; level--){
+            let total = 0;
+            let cpuBase = $("#cpu option:selected").attr("data-base");
 
             $("#motherboard option").each(function () {
-                if ($(this).val() != "" && $(this).attr("data-base") == baseCpu && Number($(this).attr("data-grade")) <= poziom) {
+                if ($(this).val() != "" && $(this).attr("data-base") == cpuBase && Number($(this).attr("data-grade")) <= level) {
                     $("#motherboard").val($(this).val());
                 }
             });
-            $(".czesc").each(function () {
-                let najGrade = 0;
+            $(".part").each(function () {
+                let highestGrade = 0;
                 $(this).find("option").each(function () {
                     let grade = Number($(this).attr("data-grade"));
-                    if ($(this).val() != "" && grade <= poziom && grade > najGrade) {
-                        najGrade = grade;
+                    if ($(this).val() != "" && grade <= level && grade > highestGrade) {
+                        highestGrade = grade;
                         $(this).closest("select").val($(this).val());
                     }
                 });
             });
 
-            $(".czesc option:selected").each(function(){
-                suma += Number($(this).attr("data-cena"));
+            $(".part option:selected").each(function(){
+                total += Number($(this).attr("data-price"));
             });
 
            
-            if(suma <= dostepne){
-                znaleziono = true;
+            if(total <= availableBudget){
+                found = true;
             }
         }
 
-        if(znaleziono){
-            let zostalo = dostepne;
-            $(".czesc option:selected").each(function(){
-                zostalo -= Number($(this).attr("data-cena"));
+        if(found){
+            let remainingBudget = availableBudget;
+            $(".part option:selected").each(function(){
+                remainingBudget -= Number($(this).attr("data-price"));
             });
-            $(".dodatek:not(:checked)").each(function(){
-                let cena = Number($(this).attr("data-cena"));
-                if(cena <= zostalo){
+            $(".accessory:not(:checked)").each(function(){
+                let price = Number($(this).attr("data-price"));
+                if(price <= remainingBudget){
                     $(this).prop("checked", true);
-                    zostalo -= cena;
+                    remainingBudget -= price;
                 }
             });
-            $("#rekomendacja").text("Dobrano zestaw").css("color", "green");
-        } else if(dostepne < 0){
-            $("#rekomendacja").text("Podaj budzetu").css("color", "red");
-            Reset();
+            $("#recommendation").text("Dobrano zestaw").css("color", "green");
+        } else if(availableBudget < 0){
+            $("#recommendation").text("Podaj budzetu").css("color", "red");
+            resetConfiguration();
         } else {
-            $(".czesc").val("");
-            $(".dodatek").prop("checked", false);
-            $("#rekomendacja").text("Za maly budzet").css("color", "red");
+            $(".part").val("");
+            $(".accessory").prop("checked", false);
+            $("#recommendation").text("Za maly budzet").css("color", "red");
         }
 
         $("#gpu").change();
-        przelicz();
+        calculate();
     });
 
-    // Funkcja ustawiajaca konfiguracje
-    function ustaw(cpu, motherboard, psu, gpu, ram, dysk, dodatki = []) {
+    // Set a preset configuration
+    function setConfiguration(cpu, motherboard, psu, gpu, ram, drive, accessories = []) {
         $("#cpu").val(cpu)
         $("#motherboard").val(motherboard)
         $("#psu").val(psu)
         $("#gpu").val(gpu)
         $("#ram").val(ram)
-        $("#dysk").val(dysk)
-        $(".dodatek").prop("checked", false)
+        $("#drive").val(drive)
+        $(".accessory").prop("checked", false)
 
-        dodatki.forEach(function (nazwa) {
-            $('.dodatek[value="' + nazwa + '"]').prop("checked", true);
+        accessories.forEach(function (accessoryName) {
+            $('.accessory[value="' + accessoryName + '"]').prop("checked", true);
         });
-        $("#rekomendacja").text("");
+        $("#recommendation").text("");
     }
 
 
-    function Reset() {
+    function resetConfiguration() {
             $("select").each(function () {
                 $(this).prop("selectedIndex", 0).change();
             });
-            $(".dodatek").prop("checked", false);
-            $("#budzet").val("");
-            $("#podglad").attr("src", "");
-            $("#rekomendacja").text("");
-            przelicz();
+            $(".accessory").prop("checked", false);
+            $("#budget").val("");
+            $("#preview").attr("src", "");
+            $("#recommendation").text("");
+            calculate();
         }
 
-    // Wywolanie funkcji przelicz
-    $(".czesc, .dodatek, #raty").change(function () {
-        przelicz();
+    // Recalculate on changes
+    $(".part, .accessory, #installments").change(function () {
+        calculate();
     });
 
-    $("#budzet").on("input", function () {
-        przelicz();
+    $("#budget").on("input", function () {
+        calculate();
     });
 
-    // Resetowanie konfiguracji
+    // Reset the configuration
     $("#reset").click(function () {
-        Reset();
+        resetConfiguration();
     });
 
 
-    // Zmiana obrazu karty graficznej
+    // Change the graphics card preview
     $("#gpu").change(function () {
-        let obrazek = $("#gpu option:selected").attr("data-img");
-        let $podglad = $("#podglad");
+        let image = $("#gpu option:selected").attr("data-img");
+        let $preview = $("#preview");
 
-        if (obrazek) {
-            $podglad.attr("src", "img/" + obrazek).prop("hidden", false);
+        if (image) {
+            $preview.attr("src", "img/" + image).prop("hidden", false);
         } else {
-            $podglad.attr("src", "").prop("hidden", true);
+            $preview.attr("src", "").prop("hidden", true);
         }
     });
 
     
-    // Ustawienie gotowych konfiguracji
-    $("#biuro").click(function () {
-        ustaw(
-            "Intel i3 - 450 zl",
-            "Gigabyte H610M (Intel) - 350 zl",
-            "SilentiumPC Elementum E2 550W - 220 zl",
-            "RTX 4060 - 1400 zl",
-            "16 GB RAM - 250 zl",
-            "SSD 512 GB - 200 zl",
-            ["Monitor - 900 zl", "Klawiatura - 250 zl", "Mysz - 150 zl"]
+    // Set preset configurations
+    $("#office").click(function () {
+        setConfiguration(
+            "Intel i3 - 450 zł",
+            "Gigabyte H610M (Intel) - 350 zł",
+            "SilentiumPC Elementum E2 550W - 220 zł",
+            "RTX 4060 - 1400 zł",
+            "16 GB RAM - 250 zł",
+            "SSD 512 GB - 200 zł",
+            ["Monitor - 900 zł", "Klawiatura - 250 zł", "Mysz - 150 zł"]
         );
-        przelicz()
+        calculate()
         $("#gpu").change();
     });
 
     $("#gaming").click(function () {
-        ustaw(
-            "Ryzen 5 - 950 zl",
-            "ASUS TUF Gaming B650-PLUS (AMD) - 850 zl",
-            "Corsair RM750e 750W Gold - 520 zl",
-            "RTX 4070 - 2800 zl",
-            "32 GB RAM - 480 zl",
-            "SSD 1 TB - 350 zl",
-            ["Monitor - 900 zl", "Klawiatura - 250 zl", "Mysz - 150 zl", "Sluchawki - 200 zl"]
+        setConfiguration(
+            "Ryzen 5 - 950 zł",
+            "ASUS TUF Gaming B650-PLUS (AMD) - 850 zł",
+            "Corsair RM750e 750W Gold - 520 zł",
+            "RTX 4070 - 2800 zł",
+            "32 GB RAM - 480 zł",
+            "SSD 1 TB - 350 zł",
+            ["Monitor - 900 zł", "Klawiatura - 250 zł", "Mysz - 150 zł", "Sluchawki - 200 zł"]
         );
-        przelicz()
+        calculate()
         $("#gpu").change();
     });
 
     $("#streaming").click(function () {
-        ustaw(
-            "Intel i7 - 1750 zl",
-            "MSI MAG Z790 Tomahawk (Intel) - 1150 zl",
-            "Pure Power 12 M 850W Gold - 650 zl",
-            "RTX 4090 - 8500 zl",
-            "64 GB RAM - 950 zl",
-            "SSD 2 TB - 650 zl",
-            ["Monitor - 900 zl", "Klawiatura - 250 zl", "Mysz - 150 zl", "Sluchawki - 200 zl", "Kamera - 180 zl"]
+        setConfiguration(
+            "Intel i7 - 1750 zł",
+            "MSI MAG Z790 Tomahawk (Intel) - 1150 zł",
+            "Pure Power 12 M 850W Gold - 650 zł",
+            "RTX 4090 - 8500 zł",
+            "64 GB RAM - 950 zł",
+            "SSD 2 TB - 650 zł",
+            ["Monitor - 900 zł", "Klawiatura - 250 zł", "Mysz - 150 zł", "Sluchawki - 200 zł", "Kamera - 180 zł"]
         );
-        przelicz()
+        calculate()
         $("#gpu").change();
     });
 });
